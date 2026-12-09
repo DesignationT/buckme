@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement
+title: "[Feature]: "
+labels:
+  - feature
+body:
+  - type: textarea
+    attributes:
+      label: Proposed feature
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Use case
+  - type: textarea
+    attributes:
+      label: Alternatives considered

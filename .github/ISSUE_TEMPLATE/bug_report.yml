@@ -1,0 +1,24 @@
+name: Bug report
+description: Report an app defect
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. Open ...
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Android version or browser
+  - type: textarea
+    attributes:
+      label: Screenshots or logs

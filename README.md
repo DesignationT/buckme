@@ -1,37 +1,48 @@
-buckme
+# buckme
 
-A pretend banking app for Android. No real money, no real accounts, nothing leaves the phone.
+**buckme** is a lightweight, fictional banking app for Android. It is for entertainment only: it creates no real accounts, processes no real money, and sends no personal or financial data to a server.
 
-What it does
+## Features
 
-• Home screen with a checking account, a savings pot and a mascot who gets happier as your savings grow
-• Pick a 4 digit PIN on first launch (needed for settings, showing the card and sending money)
-• Send fake money to fake people you create in settings (name + profile picture)
-• Move money between checking and savings
-• Fake card with made-up numbers
-• ATM finder that opens Google Maps
-• Settings behind the cog (top right): edit balances, add people, dark mode, change PIN, reset
-• Amounts are in pounds
+- Checking and savings balances
+- Fictional contacts and fake money transfers
+- A PIN-protected settings screen
+- A generated fake card
+- Dark mode and a savings mascot
+- Nearby-ATM search through Android Maps
 
-How it's built
+## Project layout
 
-The app is a small WebView wrapper around a web page.
+```text
+buckme/
+├── app/                         # Android application module
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/buckme/app/MainActivity.java
+│       ├── res/values/styles.xml
+│       └── assets/              # Web app assets used by the WebView
+├── build.gradle                 # Android plugin configuration
+├── settings.gradle              # Gradle project configuration
+├── index.html                   # Browser/WebView entry point
+├── app.js                       # Application logic
+├── style.css                    # Application styles
+└── README.md
+```
 
-app/src/main/
-  java/com/buckme/app/MainActivity.java   WebView host, image picker, ATM finder
-  assets/index.html                       page shell
-  assets/style.css                        styles
-  assets/app.js                           all of the app logic
-  assets/*.png, mascot.webp               logo, background pattern, mascot
+## Run in Android Studio
 
-All the data (balances, people, PIN hash) is kept in localStorage, so uninstalling the app wipes it.
+1. Open the repository as a Gradle project.
+2. Let Android Studio sync Gradle.
+3. Run the `app` configuration on an emulator or physical Android device.
 
-Building
+## Browser preview
 
-Open the project in Android Studio and run it, or from a terminal with Gradle installed:
+Open `index.html` in a modern browser. Browser and Android behavior may differ for file/image access.
 
-gradle assembleDebug
+## Privacy
 
-The web part can also be opened straight in a browser: open app/src/main/assets/index.html.
+All app state is stored locally using `localStorage`. It includes balances, people, settings, and a hashed PIN. Uninstalling or clearing app data removes the saved state.
 
-A prebuilt, signed APK is in releases.
+## Safety
+
+This project is a simulation. Do not enter real banking information or credentials.
